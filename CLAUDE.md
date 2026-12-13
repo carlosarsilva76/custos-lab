@@ -20,3 +20,8 @@ Mesma arquitetura das outras apps: GitHub Pages (carlosarsilva76) + Supabase.
 - Cada alteração de preço faz upsert em `lab_precos` e insere em `lab_precos_hist` (antes/depois, quem, quando).
 - iOS: nada de `onmousedown` inline nem `onblur` a fechar dropdowns. Testar sempre no iPhone.
 - Subir o nome da cache em `sw.js` (`custos-lab-vN`) quando houver alterações grandes.
+
+## Aspeto (desde 13/12/2026)
+- Cores da Stock de Implantes: azul-noite `#111A2E`/`#1B2B4E` (cabeçalho), azul-real `#2B5BC8` (botões, melhor opção), ciano `#2F9CBA` (apoio). Vermelho/amarelo só para erros e avisos.
+- Letras: Fraunces (títulos) e Outfit (texto), como as outras apps.
+- Ícone: coroa sobre implante com €, melhorado no Canva (design DAHdpliJjNs). Original em `icon-1024.png`; os PNG de 512 e 192 saem dele com `sips -z`. O primeiro desenho ficou em `icon_v1_desenho.svg`.
