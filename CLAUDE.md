@@ -1,0 +1,22 @@
+# Custos laboratoriais (custos-lab)
+
+PWA de ficheiro único para calcular custos laboratoriais de reabilitação sobre implantes (Dentalsaúde).
+Mesma arquitetura das outras apps: GitHub Pages (carlosarsilva76) + Supabase.
+
+## Ficheiros
+- `index.html` — toda a app (HTML, CSS, JS). Supabase JS 2.45.4 via jsDelivr.
+- `manifest.webmanifest`, `sw.js` (network-first; nunca guarda pedidos ao Supabase), `icon-192.png`, `icon-512.png`.
+- `supabase_setup.sql` — tabelas `lab_precos` e `lab_precos_hist`, RLS só para `authenticated`, preços iniciais.
+
+## Modelo de cálculo
+- Preços sem IVA por `id` fixo (ocor, acor, oacr, ocar, oara, ohib, ahib, jhib, mua, mur, par, int, ppr, ana, pla). IVA 6% exceto análogos e parafusos de laboratório (23%).
+- Provisória fresada: coroas × preço do lab + MU (angulados/retos) + 1 parafuso protético por MU + 1 interface rotativa por implante + (opcional) análogo + 2 parafusos lab por implante.
+- Acrílico carga imediata (Oraltek): 10 dentes + carga imediata + reforço de arame (por arcada) + MU + parafusos + 1 pilar provisório MU por implante (+ análogos opcionais).
+- Híbrida final: preço do lab por arcada + MU + parafusos. No plano completo os MU contam uma só vez.
+- Ao adicionar um preço novo: acrescentar em `DEF` no JS **e** em `supabase_setup.sql`.
+
+## Regras
+- Login real (Supabase Auth); a chave anon fica em localStorage do aparelho (`custoslab-sb`).
+- Cada alteração de preço faz upsert em `lab_precos` e insere em `lab_precos_hist` (antes/depois, quem, quando).
+- iOS: nada de `onmousedown` inline nem `onblur` a fechar dropdowns. Testar sempre no iPhone.
+- Subir o nome da cache em `sw.js` (`custos-lab-vN`) quando houver alterações grandes.
