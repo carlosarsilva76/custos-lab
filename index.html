@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custos laboratoriais de reabilitação sobre implantes</title>
+<meta name="claude:search" content="Calculadora de custos laboratoriais de reabilitação oral sobre implantes com Multi-Unit. Indica-se o nº de implantes, MU angulados e retos e coroas, e a página compara provisória fresada, provisória em acrílico de carga imediata e prótese híbrida final entre laboratórios, com IVA a 6% e 23%. Os preços ficam numa base de dados partilhada, com histórico de alterações, plano completo provisória mais final e resumo para copiar.">
+<meta name="theme-color" content="#ff4f00">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Custos Lab">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#5b6068,#9aa0a8);--line:light-dark(#cfd2d6,#2e3135);--acc:#ff4f00;--acc2:light-dark(#fff1e9,#3a1f12);--bar:light-dark(#111214,#eceef0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:9em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mute);white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header.band{padding-bottom:8px}
+header h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.02em}
+header p{margin:8px 0 0;color:var(--mute);max-width:68ch}
+</style>
+<style>
+.gate{min-height:100vh;display:grid;place-items:center;padding:16px}
+.gate form{background:var(--panel);border-radius:14px;padding:24px;width:min(100%,420px);display:grid;gap:10px}
+.gate h1{font-size:28px}
+.gate p{margin:0;color:var(--mute);font-size:15px}
+.gate label{font-size:14px;color:var(--mute)}
+.gate input{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px;width:100%}
+.gate .pri,.acts .pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.err{color:var(--acc);font-size:14px;min-height:1.2em}
+[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.who{font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.banner{background:var(--acc2);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:14px}
+</style>
+<div class="gate" id="gCfg" hidden><form id="fCfg">
+<h1>Ligar ao Supabase</h1>
+<p>Cola a chave pública (anon) do teu projeto. Fica guardada só neste dispositivo.</p>
+<label for="cUrl">URL do projeto</label><input id="cUrl" type="url" value="https://dcoeclhvtpwefdvbhfzh.supabase.co" autocomplete="off">
+<label for="cKey">Chave anon (public)</label><input id="cKey" type="text" autocomplete="off">
+<p class="err" id="eCfg"></p><button class="pri" type="submit">Ligar</button>
+</form></div>
+<div class="gate" id="gLog" hidden><form id="fLog">
+<h1>Custos laboratoriais</h1>
+<p>Entra com a tua conta da clínica.</p>
+<label for="lEm">Email</label><input id="lEm" type="email" autocomplete="username">
+<label for="lPw">Palavra-passe</label><input id="lPw" type="password" autocomplete="current-password">
+<p class="err" id="eLog"></p><button class="pri" type="submit">Entrar</button>
+<button type="button" id="chgCfg">Mudar ligação ao Supabase</button>
+</form></div>
+<div id="app" hidden>
+<header class="band"><div class="wrap">
+<div class="top"><div>
+<h1>Custos laboratoriais de reabilitação sobre implantes</h1>
+<p>Provisória fresada, provisória em acrílico de carga imediata e híbrida final, com peças IPD e IVA a 6% e 23%. Preços das faturas de 2026, editáveis em baixo e partilhados por todos.</p>
+</div><div class="who"><span id="who"></span><button type="button" id="out">Sair</button></div></div>
+<div class="banner" id="ban" hidden></div>
+</div></header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border-radius:14px;padding:20px}
+.ctl h2{font-size:18px;margin-bottom:12px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.field label{font-size:15px}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:44px;padding:0;font-size:20px;line-height:1}
+.step input{width:56px;height:44px;text-align:center;font-size:18px;font-weight:600;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.chk{display:flex;gap:10px;align-items:center;padding:10px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.chk input{width:22px;height:22px;accent-color:var(--acc)}
+.warn{margin-top:10px;font-size:14px;padding:8px 10px;border-radius:8px;background:var(--acc2);color:var(--ink)}
+.warn[hidden]{display:none}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.presets button{font-size:14px;min-height:40px}
+</style>
+<section class="band" style="padding-top:12px"><div class="wrap main">
+<form class="card ctl" id="f" onsubmit="return false">
+<h2>Caso</h2>
+<div class="field"><label for="imp">Nº implantes</label><div class="step"><button type="button" data-d="-1" data-t="imp" aria-label="Menos implantes">−</button><input id="imp" type="number" inputmode="numeric" min="1" value="4"><button type="button" data-d="1" data-t="imp" aria-label="Mais implantes">+</button></div></div>
+<div class="field"><label for="mua">MU angulados + parafuso</label><div class="step"><button type="button" data-d="-1" data-t="mua" aria-label="Menos MU angulados">−</button><input id="mua" type="number" inputmode="numeric" min="0" value="4"><button type="button" data-d="1" data-t="mua" aria-label="Mais MU angulados">+</button></div></div>
+<div class="field"><label for="mur">MU retos + parafuso</label><div class="step"><button type="button" data-d="-1" data-t="mur" aria-label="Menos MU retos">−</button><input id="mur" type="number" inputmode="numeric" min="0" value="0"><button type="button" data-d="1" data-t="mur" aria-label="Mais MU retos">+</button></div></div>
+<div class="field"><label for="cor">Coroas fresadas</label><div class="step"><button type="button" data-d="-1" data-t="cor" aria-label="Menos coroas">−</button><input id="cor" type="number" inputmode="numeric" min="0" value="12"><button type="button" data-d="1" data-t="cor" aria-label="Mais coroas">+</button></div></div>
+<label class="chk"><input type="checkbox" id="anaF" checked> Análogos digitais + 2 parafusos lab na fresada</label>
+<label class="chk"><input type="checkbox" id="anaA"> Análogos digitais + 2 parafusos lab no acrílico</label>
+<p class="warn" id="warn" hidden></p>
+<div class="presets">
+<button type="button" data-p="4,4,0,12">All-on-4 angulado</button>
+<button type="button" data-p="4,2,2,12">4 MU (2+2)</button>
+<button type="button" data-p="6,2,4,12">6 implantes</button>
+</div>
+</form>
+
+<style>
+.res h2{font-size:18px}
+.res .sub{color:var(--mute);font-size:14px;margin:4px 0 16px}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;gap:12px;align-items:center}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) auto}.row .track{grid-column:1/-1;order:3}}
+.row .nm{font-size:15px;line-height:1.25}
+.row .nm small{display:block;color:var(--mute);font-size:13px}
+.track{height:22px;background:var(--bg);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--bar);border-radius:6px}
+.row.best .fill{background:var(--acc)}
+.row .v{font-weight:600;font-size:18px;text-align:right}
+.row .v small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.row.na .v{color:var(--mute);font-weight:400;font-size:14px}
+.grp{font-size:13px;color:var(--mute);margin:14px 0 -4px}
+</style>
+<div class="card res">
+<h2>Total por opção, com IVA</h2>
+<p class="sub" id="sub"></p>
+<div class="rows" id="bars"></div>
+</div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:500;color:var(--mute);font-size:14px}
+tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
+.sec h2{font-size:22px;margin-bottom:12px}
+</style>
+<section class="band sec" style="padding-top:0"><div class="wrap card">
+<h2>Comparação detalhada</h2>
+<div class="scroll"><table class="stack num" id="cmp"></table></div>
+</div></section>
+
+<style>
+.plan{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.plan{grid-template-columns:minmax(0,1fr)}}
+.plan label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+.plan select{width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
+.big{font-size:clamp(34px,5vw,48px);font-weight:700;letter-spacing:-.02em;margin-top:16px;line-height:1}
+.big small{display:block;font-size:15px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:6px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.acts .pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+#det td:nth-child(2),#det th:nth-child(2){text-align:right}
+</style>
+<section class="band sec" style="padding-top:0"><div class="wrap card">
+<h2>Plano completo do doente</h2>
+<div class="plan">
+<div>
+<label for="pv">Provisória</label>
+<select id="pv"></select>
+<label for="fn">Trabalho final</label>
+<select id="fn"></select>
+<div class="big num" id="ptot"></div>
+<div class="acts"><button type="button" class="pri" id="copy">Copiar resumo</button></div>
+<p class="note" id="cmsg" aria-live="polite"></p>
+<p class="note">Os Multi-Unit ficam desde a cirurgia: no plano completo contam uma só vez, e a híbrida leva parafusos protéticos novos.</p>
+</div>
+<div class="scroll"><table class="stack num" id="det"></table></div>
+</div>
+</div></section>
+
+<style>
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:4px 24px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 92px 52px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pr input{height:40px;width:100%;text-align:right;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 8px;font-size:16px}
+.pr span{color:var(--mute);font-size:13px}
+.pr small{grid-column:1/-1;color:var(--mute);font-size:13px;margin-top:-4px}
+.pr input.ok{border-color:var(--acc)}
+.pg{grid-column:1/-1;font-weight:600;margin-top:14px;font-size:15px}
+details summary{cursor:pointer;font-size:22px;font-weight:600;min-height:44px;display:flex;align-items:center}
+</style>
+<section class="band sec" style="padding-top:0"><div class="wrap card">
+<details id="pd">
+<summary>Preços unitários sem IVA</summary>
+<p class="note">Altera um preço e carrega Enter (ou sai da caixa): fica guardado para todos, com data, autor e histórico. Fontes iniciais: faturas Oraltek, Aesthetic Rehab e IPD de 2026.</p>
+<div class="prices" id="prices"></div>
+<p class="note" id="psave" aria-live="polite"></p>
+<h3 style="margin-top:18px;font-size:17px">Últimas alterações</h3>
+<div class="scroll"><table class="stack num" id="hist"></table></div>
+</details>
+</div></section>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const DEF={
+ ocor:{n:'Coroa fresada Oraltek',v:35,t:6,g:'Laboratórios',o:1},
+ acor:{n:'Coroa fresada Aesthetic Rehab',v:38,t:6,g:'Laboratórios',o:2},
+ oacr:{n:'Acrílico 10 dentes Oraltek (arcada)',v:85,t:6,g:'Laboratórios',o:3},
+ ocar:{n:'Carga imediata Oraltek (arcada)',v:195,t:6,g:'Laboratórios',o:4},
+ oara:{n:'Reforço de arame Oraltek',v:21,t:6,g:'Laboratórios',o:5},
+ ohib:{n:'Híbrida barra CAD CAM Oraltek',v:750,t:6,g:'Laboratórios',o:6},
+ ahib:{n:'Híbrida Aesthetic Rehab',v:0,t:6,g:'Laboratórios',o:7},
+ jhib:{n:'Híbrida Jocridente',v:0,t:6,g:'Laboratórios',o:8},
+ mua:{n:'MU angulado 17°/30°',v:42,t:6,g:'Peças IPD',o:9},
+ mur:{n:'MU reto',v:20,t:6,g:'Peças IPD',o:10},
+ par:{n:'Parafuso protético TiN',v:5.5,t:6,g:'Peças IPD',o:11},
+ int:{n:'Interface rotativa 4,8',v:15,t:6,g:'Peças IPD',o:12},
+ ppr:{n:'Pilar provisório rotativo MU',v:10,t:6,g:'Peças IPD',o:13},
+ ana:{n:'Análogo digital 4,8',v:9,t:23,g:'Peças IPD',o:14},
+ pla:{n:'Parafuso de laboratório',v:1.5,t:23,g:'Peças IPD',o:15}
+};
+const KC='custoslab-sb',KP='custoslab-precos',KK='custoslab-caso';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const eur=x=>x.toLocaleString('pt-PT',{style:'currency',currency:'EUR'});
+const dt=s=>s?new Date(s).toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+let sb=null,user=null,P={};
+const show=id=>{for(const x of ['gCfg','gLog','app'])$(x).hidden=x!==id};
+
+// ---------- preços ----------
+const setP=rows=>{P={};for(const k in DEF)P[k]={...DEF[k],sv:DEF[k].v,miss:true};for(const r of rows||[])if(P[r.id])P[r.id]={n:r.nome,v:+r.valor,sv:+r.valor,t:+r.iva,g:r.grupo,o:r.ordem,at:r.atualizado_em,by:r.atualizado_por}};
+const loadPrices=async()=>{
+ const ban=$('ban');ban.hidden=true;
+ try{
+  const {data,error}=await sb.from('lab_precos').select('*').order('ordem');
+  if(error)throw error;
+  setP(data);put(KP,data);
+  if(!data.length){ban.hidden=false;ban.textContent='A tabela lab_precos está vazia: corre o ficheiro supabase_setup.sql no Supabase. Até lá uso os preços das faturas.'}
+ }catch(e){
+  const c=get(KP);setP(c);
+  ban.hidden=false;ban.textContent=c?`Sem ligação: a mostrar os últimos preços guardados neste aparelho. (${e.message||e})`:`Sem ligação e sem preços guardados: a usar os preços das faturas. (${e.message||e})`;
+ }
+ fillPrices();loadHist();
+};
+const fillPrices=()=>{
+ const gs=[...new Set(Object.values(P).map(x=>x.g))];
+ $('prices').innerHTML=gs.map(g=>`<div class="pg">${esc(g)}</div>`+Object.entries(P).filter(([,x])=>x.g===g).sort((a,b)=>a[1].o-b[1].o).map(([k,x])=>`<div class="pr"><label for="p_${k}">${esc(x.n)}</label><input id="p_${k}" data-k="${k}" type="number" step="0.01" min="0" inputmode="decimal" value="${x.v}"><span>IVA ${x.t}%</span>${x.at?`<small>Atualizado ${esc(dt(x.at))}${x.by?' · '+esc(x.by):''}</small>`:''}</div>`).join('')).join('');
+};
+const savePrice=async(k,inp)=>{
+ const v=Math.round(Math.max(0,+inp.value||0)*100)/100,old=P[k].sv;
+ if(v===old&&!P[k].miss){P[k].v=old;render();return}
+ const now=new Date().toISOString(),by=user?.email||null;
+ $('psave').textContent=`A guardar ${P[k].n}…`;
+ try{
+  const {error}=await sb.from('lab_precos').upsert({id:k,nome:P[k].n,valor:v,iva:P[k].t,grupo:P[k].g,ordem:P[k].o,atualizado_em:now,atualizado_por:by});
+  if(error)throw error;
+  const h=await sb.from('lab_precos_hist').insert({preco_id:k,valor_antigo:old,valor_novo:v,alterado_por:by});
+  if(h.error)throw h.error;
+  Object.assign(P[k],{v,sv:v,at:now,by,miss:false});
+  put(KP,Object.entries(P).map(([id,x])=>({id,nome:x.n,valor:x.v,iva:x.t,grupo:x.g,ordem:x.o,atualizado_em:x.at,atualizado_por:x.by})));
+  $('psave').textContent=`${P[k].n}: ${eur(old)} → ${eur(v)} guardado.`;
+  fillPrices();loadHist();render();
+ }catch(e){inp.value=old;P[k].v=old;render();$('psave').textContent=`Não foi possível guardar: ${e.message||e}`}
+};
+const loadHist=async()=>{
+ try{
+  const {data,error}=await sb.from('lab_precos_hist').select('*').order('alterado_em',{ascending:false}).limit(15);
+  if(error)throw error;
+  $('hist').innerHTML=data.length?`<thead><tr><th>Preço</th><th>Antes</th><th>Depois</th><th>Quando</th><th>Quem</th></tr></thead><tbody>`+data.map(r=>`<tr><td>${esc(P[r.preco_id]?.n||r.preco_id)}</td><td>${r.valor_antigo==null?'':eur(+r.valor_antigo)}</td><td>${eur(+r.valor_novo)}</td><td>${esc(dt(r.alterado_em))}</td><td>${esc(r.alterado_por||'')}</td></tr>`).join('')+`</tbody>`:`<tbody><tr><td>Ainda sem alterações.</td></tr></tbody>`;
+ }catch(e){$('hist').innerHTML=''}
+};
+
+// ---------- cálculo ----------
+const int_=id=>Math.max(0,Math.round(+$(id).value||0));
+const case_=()=>({imp:int_('imp'),mua:int_('mua'),mur:int_('mur'),cor:int_('cor'),anaF:$('anaF').checked,anaA:$('anaA').checked});
+const L=(k,q,lbl)=>({k,n:lbl||P[k].n,q,u:P[k].v,t:P[k].t});
+const mu=c=>[L('mua',c.mua),L('mur',c.mur)];
+const scr=c=>[L('par',c.mua+c.mur)];
+const anal=(c,on)=>on?[L('ana',c.imp),L('pla',c.imp*2,P.pla.n+' (2 por implante)')]:[];
+const OPT=[
+ {id:'of',g:'p',n:'Oraltek',s:'Provisória fresada',lab:'ocor',it:c=>[L('ocor',c.cor),...mu(c),...scr(c),L('int',c.imp),...anal(c,c.anaF)]},
+ {id:'af',g:'p',n:'Aesthetic Rehab',s:'Provisória fresada',lab:'acor',it:c=>[L('acor',c.cor),...mu(c),...scr(c),L('int',c.imp),...anal(c,c.anaF)]},
+ {id:'oa',g:'p',n:'Oraltek',s:'Acrílico carga imediata',lab:'oacr',it:c=>[L('oacr',1),L('ocar',1),L('oara',1),...mu(c),...scr(c),L('ppr',c.imp),...anal(c,c.anaA)]},
+ {id:'oh',g:'f',n:'Oraltek',s:'Híbrida final',lab:'ohib',it:c=>[L('ohib',1),...mu(c),...scr(c)]},
+ {id:'ah',g:'f',n:'Aesthetic Rehab',s:'Híbrida final',lab:'ahib',it:c=>[L('ahib',1),...mu(c),...scr(c)]},
+ {id:'jh',g:'f',n:'Jocridente',s:'Híbrida final',lab:'jhib',it:c=>[L('jhib',1),...mu(c),...scr(c)]}
+];
+const sum=items=>{const r={s:0,i6:0,i23:0};for(const x of items){const b=x.q*x.u;r.s+=b;if(x.t===23)r.i23+=b*.23;else r.i6+=b*x.t/100}r.c=r.s+r.i6+r.i23;return r};
+const fillSel=()=>{
+ const sel=(id,g,none)=>{$(id).innerHTML=OPT.filter(o=>o.g===g).map(o=>`<option value="${o.id}">${o.s} · ${o.n}</option>`).join('')+`<option value="">${none}</option>`};
+ sel('pv','p','Sem provisória');sel('fn','f','Sem trabalho final');$('pv').value='of';$('fn').value='oh';
+};
+const render=()=>{
+ if(!P.ocor)return;
+ const c=case_();
+ const w=$('warn');
+ if(c.mua+c.mur!==c.imp){w.hidden=false;w.textContent=`MU angulados + retos = ${c.mua+c.mur}, mas há ${c.imp} implantes.`}else w.hidden=true;
+ $('sub').textContent=`${c.imp} implantes · ${c.mua} MU angulados · ${c.mur} MU retos · ${c.cor} coroas`;
+ const R=OPT.map(o=>({o,r:sum(o.it(c)),na:!P[o.lab].v}));
+ const max=Math.max(...R.map(x=>x.r.c),1);
+ const best=g=>{const v=R.filter(x=>x.o.g===g&&!x.na);return v.length?v.reduce((a,b)=>a.r.c<=b.r.c?a:b).o.id:null};
+ const bp=best('p'),bf=best('f');
+ const row=x=>x.na?`<div class="row na"><div class="nm">${x.o.n}<small>${x.o.s}</small></div><div class="track"></div><div class="v">sem preço do lab</div></div>`:
+  `<div class="row${x.o.id===bp||x.o.id===bf?' best':''}"><div class="nm">${x.o.n}<small>${x.o.s}</small></div><div class="track"><div class="fill" style="width:${(x.r.c/max*100).toFixed(1)}%"></div></div><div class="v num">${eur(x.r.c)}<small>${eur(x.r.c/Math.max(c.imp,1))}/implante</small></div></div>`;
+ $('bars').innerHTML=`<div class="grp">Provisórias</div>`+R.filter(x=>x.o.g==='p').map(row).join('')+`<div class="grp">Trabalho final</div>`+R.filter(x=>x.o.g==='f').map(row).join('');
+ $('cmp').innerHTML=`<thead><tr><th>Opção</th><th>Sem IVA</th><th>IVA 6%</th><th>IVA 23%</th><th>Com IVA</th><th>Por implante</th><th>Por coroa</th></tr></thead><tbody>`+
+  R.map(x=>`<tr><td>${x.o.s} · ${x.o.n}${x.na?' (sem preço do lab)':''}</td><td>${eur(x.r.s)}</td><td>${eur(x.r.i6)}</td><td>${eur(x.r.i23)}</td><td><b>${eur(x.r.c)}</b></td><td>${eur(x.r.c/Math.max(c.imp,1))}</td><td>${x.o.g==='p'&&x.o.id!=='oa'&&c.cor?eur(x.r.c/c.cor):''}</td></tr>`).join('')+`</tbody>`;
+ const pv=OPT.find(o=>o.id===$('pv').value),fn=OPT.find(o=>o.id===$('fn').value);
+ let items=[];
+ if(pv)items=items.concat(pv.it(c).map(x=>({...x,n:`${pv.s}: ${x.n}`})));
+ if(fn){let fi=fn.it(c);if(pv)fi=fi.filter(x=>x.k!=='mua'&&x.k!=='mur');items=items.concat(fi.map(x=>({...x,n:`Final: ${x.n}`})))}
+ items=items.filter(x=>x.q>0);
+ const t=sum(items);
+ $('ptot').innerHTML=`${eur(t.c)}<small>${eur(t.s)} + IVA ${eur(t.i6+t.i23)} · ${eur(t.c/Math.max(c.imp,1))} por implante</small>`;
+ $('det').innerHTML=`<thead><tr><th>Item</th><th>Qtd × preço</th><th>IVA</th><th>Com IVA</th></tr></thead><tbody>`+
+  items.map(x=>`<tr><td>${esc(x.n)}</td><td>${x.q} × ${eur(x.u)}</td><td>${x.t}%</td><td>${eur(x.q*x.u*(1+x.t/100))}</td></tr>`).join('')+
+  `<tr class="tot"><td>Total</td><td>${eur(t.s)}</td><td>${eur(t.i6+t.i23)}</td><td>${eur(t.c)}</td></tr></tbody>`;
+ render.txt=[`Plano: ${pv?pv.s+' '+pv.n:'sem provisória'} + ${fn?fn.s+' '+fn.n:'sem final'}`,$('sub').textContent,...items.map(x=>`${x.n}: ${x.q} × ${eur(x.u)} (IVA ${x.t}%) = ${eur(x.q*x.u*(1+x.t/100))}`),`Total sem IVA ${eur(t.s)} · IVA 6% ${eur(t.i6)} · IVA 23% ${eur(t.i23)} · Total com IVA ${eur(t.c)}`].join('\n');
+ put(KK,c);
+};
+
+// ---------- eventos ----------
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t){const i=$(b.dataset.t);i.value=Math.max(+i.min||0,(+i.value||0)+ +b.dataset.d);render()}
+ if(b.dataset.p){const [a,m,r,co]=b.dataset.p.split(',');$('imp').value=a;$('mua').value=m;$('mur').value=r;$('cor').value=co;render()}
+});
+document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(k)P[k].v=Math.max(0,+e.target.value||0);render()});
+document.addEventListener('change',e=>{const k=e.target.dataset?.k;if(k)savePrice(k,e.target);else render()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.k){e.preventDefault();e.target.blur()}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(render.txt);$('cmsg').textContent='Resumo copiado.'}catch(e){$('cmsg').textContent='Não foi possível copiar neste ecrã.'}});
+
+// ---------- arranque e login ----------
+const start=async()=>{
+ show('app');$('who').textContent=user?.email||'';
+ const c=get(KK);if(c){for(const k of ['imp','mua','mur','cor'])if(typeof c[k]==='number')$(k).value=c[k];if(typeof c.anaF==='boolean')$('anaF').checked=c.anaF;if(typeof c.anaA==='boolean')$('anaA').checked=c.anaA}
+ setP(get(KP));fillSel();fillPrices();render();
+ await loadPrices();render();
+};
+const connect=async()=>{
+ const cfg=get(KC);
+ if(!cfg?.url||!cfg?.key){show('gCfg');return}
+ try{sb=window.supabase.createClient(cfg.url,cfg.key)}catch(e){$('eCfg').textContent='URL ou chave inválidos.';show('gCfg');return}
+ const {data}=await sb.auth.getSession();
+ user=data?.session?.user||null;
+ if(user)start();else show('gLog');
+};
+$('fCfg').addEventListener('submit',e=>{e.preventDefault();const url=$('cUrl').value.trim(),key=$('cKey').value.trim();if(!url||!key){$('eCfg').textContent='Preenche os dois campos.';return}put(KC,{url,key});connect()});
+$('fLog').addEventListener('submit',async e=>{e.preventDefault();$('eLog').textContent='';const {data,error}=await sb.auth.signInWithPassword({email:$('lEm').value.trim(),password:$('lPw').value});if(error){$('eLog').textContent='Email ou palavra-passe errados.';return}user=data.user;start()});
+$('chgCfg').addEventListener('click',()=>{const c=get(KC);if(c){$('cUrl').value=c.url;$('cKey').value=c.key}show('gCfg')});
+$('out').addEventListener('click',async()=>{try{await sb.auth.signOut()}catch(e){}user=null;show('gLog')});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(window.supabase)connect();else{show('gCfg');$('eCfg').textContent='Não foi possível carregar o Supabase. Verifica a ligação à internet.'}
+}
+
+</script>
+</body>
+</html>
