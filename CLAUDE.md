@@ -5,7 +5,7 @@ Mesma arquitetura das outras apps: GitHub Pages (carlosarsilva76) + Supabase.
 
 ## Ficheiros
 - `index.html` — toda a app (HTML, CSS, JS). Supabase JS 2.45.4 via jsDelivr.
-- `manifest.webmanifest`, `sw.js` (network-first; nunca guarda pedidos ao Supabase), `icon-192.png`, `icon-512.png`.
+- `manifest.webmanifest`, `sw.js` (network-first; nunca guarda pedidos ao Supabase), `icon-192-v2.png`, `icon-512-v2.png` (nomes com -v2 para os aparelhos irem buscar o ícone novo).
 - `supabase_setup.sql` — tabelas `lab_precos` e `lab_precos_hist`, RLS só para `authenticated`, preços iniciais.
 
 ## Modelo de cálculo
@@ -25,3 +25,8 @@ Mesma arquitetura das outras apps: GitHub Pages (carlosarsilva76) + Supabase.
 - Cores da Stock de Implantes: azul-noite `#111A2E`/`#1B2B4E` (cabeçalho), azul-real `#2B5BC8` (botões, melhor opção), ciano `#2F9CBA` (apoio). Vermelho/amarelo só para erros e avisos.
 - Letras: Fraunces (títulos) e Outfit (texto), como as outras apps.
 - Ícone: coroa sobre implante com €, melhorado no Canva (design DAHdpliJjNs). Original em `icon-1024.png`; os PNG de 512 e 192 saem dele com `sips -z`. O primeiro desenho ficou em `icon_v1_desenho.svg`.
+
+## Ecrã inicial (desde 14/12/2026)
+- Ao entrar aparecem 4 botões quadrados em relevo (`.tile`): 1 coroa sobre implante, Ponte sobre implantes, Híbrida sobre implantes, Locators. Imagens `sol-*.jpg` (512px), geradas no Canva no estilo do ícone.
+- Só a Híbrida tem função: abre `#hibrida` (a calculadora em `#hib`); "← Início" volta. Os outros 3 têm a etiqueta "Em breve".
+- Para dar função a uma solução nova: trocar o `<div class="tile soon">` por `<a class="tile go" href="#nome">`, criar o bloco do ecrã e acrescentá-lo em `route()`.
